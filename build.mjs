@@ -23,7 +23,7 @@ const A = f => `../assets/img/${f}`, BE = join(ROOT, 'assets/img/brain-embassy')
 const credits = JSON.parse(readFileSync(join(ROOT, 'assets/img/credits.json'), 'utf8'));
 const dataIL = { ...data,
   img: { ...data.img, hero: A('tlv-skyline.jpg'), glass: A('kirya-towers.jpg'), skyline: A('azrieli-toha.jpg'), 'corporate-credit': A('azrieli.jpg'), 'complex-mortgages': A('petah-tikva.jpg'), 'municipal-tenders': A('sarona.jpg') },
-  portrait: A('amitai-levi.jpg'), location: 'Brain Embassy, פארק אפק ראש העין', credits,
+  portrait: A('amitai-levi.jpg'), location: 'Brain Embassy, פארק אפק ראש העין', credits: credits.filter(c => c.file !== 'park-afek-aerial.jpg'),
   office: {
     title: 'המשרדים ומרכז הפגישות שלנו – Brain Embassy, פארק אפק ראש העין',
     lead: 'משרדי הפירמה פועלים מתוך מספר חדרים פרטיים במתחם העסקים המוביל Brain Embassy בפארק אפק, ראש העין – סביבת עבודה מודרנית, שקטה ודיסקרטית בלב ציר גוש דן.',
@@ -33,12 +33,27 @@ const dataIL = { ...data,
     photos: existsSync(BE) ? readdirSync(BE).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).map(f => A('brain-embassy/' + f)) : [],
   },
 };
+// Fintech edition: real Brain Embassy Park Afek photos (supplied by the firm: its own office) + portrait.
+const P = f => A('be-park-afek/Park_Afek_' + f + '.jpg');
+const dataFT = { ...data,
+  img: { ...data.img, board: P('Open_Space'), glass: P('Open_Space2'), 'corporate-credit': P('Meeting_Room'), 'complex-mortgages': P('Company_Unit'), 'municipal-tenders': P('Open_Space_workstations'), office: A('amitai-levi.jpg'), skyline: P('Location_Benefits') },
+  portrait: A('amitai-levi.jpg'), location: 'Brain Embassy, פארק אפק ראש העין',
+  credits: credits.filter(c => c.file === 'park-afek-aerial.jpg'),
+  office: {
+    title: 'המשרדים ומרכז הפגישות שלנו – Brain Embassy, פארק אפק ראש העין',
+    lead: 'הפירמה יושבת במתחם Brain Embassy בפארק אפק, ראש העין, ומחזיקה בו מספר חדרים פרטיים לעבודת הצוות השוטפת.',
+    text: 'מעבר לחדרי הפירמה, אנחנו משתמשים במתחם לישיבות צוות, להכשרות וללימודים מקצועיים, ולפגישות האבחון עם לקוחות – בחדרי ישיבות שקטים ודיסקרטיים, עם חניה וגישה נוחה מכבישים 5 ו-6.',
+    features: [['חדרי הפירמה', 'מספר חדרים פרטיים לעבודה שוטפת של צוות הפירמה.'], ['ישיבות צוות', 'חדרי ישיבות לעבודה משותפת על התיקים ולקבלת החלטות.'], ['הכשרות ולימודים', 'אולם הדרכות להכשרות מקצועיות, סדנאות וימי למידה.'], ['פגישות אבחון', `פגישה אישית במשרד – ${data.fee.text}, מקוזז במלואו מעמלת ההצלחה.`]],
+    gallery: [['Company_Unit', 'חדרי הפירמה'], ['Meeting_Room', 'חדר ישיבות'], ['event_space', 'אולם הדרכות והכשרות'], ['Open_Space_workstations', 'עמדות עבודה'], ['Open_Space2', 'לאונג׳ ואירוח'], ['Kitchen', 'מטבח ופינת קפה']].map(([f, c]) => [P(f), c]),
+    building: P('Location_Benefits'), aerial: A('park-afek-aerial.jpg'),
+  },
+};
 const ISRAEL = new Set(['wolt', 'madrid-white']);
 for (const [slug] of SKETCHES) {
   const f = join(ROOT, 'sketches', `${slug}.mjs`);
   if (!existsSync(f)) { console.warn(`skip ${slug} (not written yet)`); continue; }
   const { render } = await import(pathToFileURL(f).href + '?t=' + Date.now());
-  write(`${slug}/index.html`, render(ISRAEL.has(slug) ? dataIL : data));
+  write(`${slug}/index.html`, render(ISRAEL.has(slug) ? dataIL : slug === 'fintech-ultra' ? dataFT : data));
 }
 
 write('index.html', `<!doctype html><html lang="he" dir="rtl"><head>${NOINDEX}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -373,7 +373,22 @@ window.__simModel=function(s){var o=st;st=Object.assign({},st,s);var r=model();s
 <meta name="theme-color" content="#060C17">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>${css}</style>
+<style>${css}.fcard{display:flex;align-items:center;gap:14px;margin-top:1.4rem;padding:10px 18px 10px 10px;border-radius:999px;width:fit-content;max-width:100%}
+.fcard img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold2);flex:none}
+.fcard b{display:block;font-size:.95rem}.fcard small{display:flex;align-items:center;gap:6px;color:var(--gold2);font-size:.8rem;margin-top:2px}.fcard small svg{width:14px;height:14px}
+.lphoto:has(img.pt){aspect-ratio:1/1;background:#05070c;align-self:start}.lphoto img.pt{object-position:top center}
+.og{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:2rem}
+.ob{margin:0;overflow:hidden;min-height:360px}.ob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ob figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(6,12,23,.92) 35%)}.ob figcaption p{color:#DDE3EE;margin-top:.4rem;font-size:.95rem;line-height:1.7}
+.of{display:grid;grid-template-columns:1fr 1fr;gap:14px}.of .tile svg{width:30px;height:30px;padding:7px;border-radius:10px;background:rgba(226,200,142,.12);color:var(--gold2);box-sizing:content-box}.of .tile h3{font-size:1.02rem;margin-top:.6rem}.of .tile p{font-size:.86rem;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.gal figure,.aer{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:transform .6s}.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption,.aer figcaption{position:absolute;bottom:10px;inset-inline-start:10px;padding:5px 12px;border-radius:999px;background:rgba(6,12,23,.72);backdrop-filter:blur(8px);font-size:.8rem;font-weight:600}
+.aer{margin-top:14px}.aer img{width:100%;height:clamp(180px,26vw,320px);object-fit:cover;display:block}
+@media(max-width:900px){.og{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.of{grid-template-columns:1fr}.fcard b{font-size:.85rem}}
+</style>
 </head>
 <body>
 <a class="back" href="../">← חזרה לבחירת סקיצה</a>
@@ -390,6 +405,7 @@ window.__simModel=function(s){var o=st;st=Object.assign({},st,s);var r=model();s
 <p class="lead">${e(H.sub[0])}</p>
 <div class="cta-row"><a class="btn bp" href="#sim">בדיקת היתכנות ב-3 קליקים ${ico.arrow}</a><a class="btn bw" href="${wa('שלום, אשמח לתאם פגישת אבחון בפארק אפק')}" target="_blank" rel="noopener">${ico.wa} וואטסאפ</a></div>
 <div class="trust"><span>${ico.pin}${e(S.address.street)}, ${e(S.address.city)}</span><span>${ico.clock}${e(S.hours)}</span><span>${ico.check}${e(d.fee.text)} · מקוזז מעמלת ההצלחה</span></div>
+${d.portrait ? `<div class="fcard glass"><img src="${e(d.portrait)}" alt="אמיתי לוי, מייסד וראש הפירמה" width="64" height="64"><div><b>אמיתי לוי • מייסד וראש הפירמה</b><small>${ico.pin}${e(d.location)}</small></div></div>` : ''}
 <p class="eb eben">${e(H.eyebrow)}</p></div>
 ${sim}
 </div></section>
@@ -401,7 +417,7 @@ ${sim}
 <div class="pb">${pillars}</div></div></section>
 
 <section class="light" id="letter"><div class="w lgrid">
-<div class="lphoto rv"><img src="${e(d.img.office)}" alt="המשרד בפארק אפק, ראש העין" loading="lazy" width="800" height="1000"><div class="tag">${e(S.address.street)}, ${e(S.address.city)} · ${e(S.hours)}</div></div>
+<div class="lphoto rv">${d.portrait ? `<img class="pt" src="${e(d.portrait)}" alt="אמיתי לוי, מייסד וראש הפירמה" loading="lazy" width="800" height="1000"><div class="tag"><b>אמיתי לוי</b> · מייסד וראש הפירמה<br><span style="font-weight:500">${e(d.location)}</span></div>` : `<img src="${e(d.img.office)}" alt="המשרד בפארק אפק, ראש העין" loading="lazy" width="800" height="1000"><div class="tag">${e(S.address.street)}, ${e(S.address.city)} · ${e(S.hours)}</div>`}</div>
 <div class="letter rv"><span class="eb">A LETTER FROM THE FOUNDER</span><h2>מכתב מהמייסד</h2>${H.letter.map(p => `<p>${e(p)}</p>`).join('')}
 <div class="sig"><svg viewBox="0 0 120 44" aria-hidden="true"><path d="M4 32c10-18 18-24 22-20s-8 22-2 20 14-24 20-22-4 18 2 18 10-14 16-14 2 12 8 12 12-10 20-10 10 6 24 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>אמיתי לוי — מייסד וראש הפירמה</b></div></div>
 </div></section>
@@ -428,6 +444,13 @@ ${sim}
 <div><span class="eb">FAQ</span><h2>שאלות נפוצות</h2><p class="lead">לא מצאתם תשובה? שלחו הודעה ונחזור אליכם ביום העסקים הקרוב.</p><div class="cta-row"><a class="btn bw" href="${wa('שלום, יש לי שאלה לפני פגישת אבחון')}" target="_blank" rel="noopener">${ico.wa} שאלה בוואטסאפ</a></div></div>
 <div>${faq}</div></div></section>
 
+${d.office ? `<section id="office"><div class="w">
+<div class="hd"><div><span class="eb">OUR OFFICES · BRAIN EMBASSY</span><h2>${e(d.office.title)}</h2></div><p class="lead">${e(d.office.lead)}</p></div>
+<div class="og"><figure class="glass ob"><img src="${e(d.office.building)}" alt="מתחם Brain Embassy בפארק אפק, ראש העין" loading="lazy" width="1600" height="1200"><figcaption><span class="eb">BRAIN EMBASSY · PARK AFEK</span><p>${e(d.office.text)}</p></figcaption></figure>
+<div class="of">${d.office.features.map(([t, x], i) => `<div class="glass tile rv">${svg(pIcons[i % 4])}<h3>${e(t)}</h3><p>${e(x)}</p></div>`).join('')}</div></div>
+<div class="gal">${d.office.gallery.map(([src, c]) => `<figure class="rv"><img src="${e(src)}" alt="${e(c)} – Brain Embassy פארק אפק" loading="lazy" width="1600" height="1067"><figcaption>${e(c)}</figcaption></figure>`).join('')}</div>
+<figure class="aer rv"><img src="${e(d.office.aerial)}" alt="פארק אפק, ראש העין – מבט מהאוויר" loading="lazy" width="1800" height="1192"><figcaption>פארק אפק, ראש העין – מבט מהאוויר</figcaption></figure>
+</div></section>` : ''}
 <section id="contact" style="padding-top:0"><div class="w"><div class="glass ct"><div class="mesh" style="opacity:.7"><i></i><i></i><i></i></div>
 <div class="cg rel"><div><span class="eb">CONTACT</span><h2>הצעד הראשון:<br><span class="grad">פגישת אבחון אחת.</span></h2><p class="lead">${e(H.sub[4])}</p>
 <ul class="cl"><li>${ico.pin}<div><small>המשרד</small>${e(S.address.street)}, ${e(S.address.city)}</div></li><li>${ico.phone}<div><small>טלפון</small><a class="num" href="${d.tel}"><b>${e(d.phone)}</b></a></div></li><li>${ico.wa}<div><small>וואטסאפ</small><a href="${wa('שלום, אשמח לתאם פגישת אבחון בפארק אפק')}" target="_blank" rel="noopener">שליחת הודעה עכשיו</a></div></li><li>${ico.clock}<div><small>שעות פעילות</small>${e(S.hours)}</div></li></ul>
@@ -435,7 +458,7 @@ ${sim}
 <div class="map" style="background-image:url('${e(d.img.skyline)}')"><div class="pc"><span class="eb">PARK AFEK · ROSH HA'AYIN</span><p style="margin-top:.3rem">${e(S.address.street)}, ${e(S.address.city)} — פגישות בתיאום מראש. ${e(d.fee.text)}, מקוזז במלואו.</p></div></div>
 </div></div></div></section>
 </main>
-<footer><div class="w"><div><b style="color:#fff">${e(S.name)}</b><br>${e(S.tagline)}<br>${e(S.address.street)}, ${e(S.address.city)} · <a class="num" href="${d.tel}">${e(d.phone)}</a></div><div>האמור באתר אינו מהווה הצעה לאשראי או ייעוץ מותאם אישית.<br>© ${new Date().getFullYear()} ${e(S.name)} · <a href="../">← חזרה לבחירת סקיצה</a></div></div></footer>
+<footer><div class="w"><div><b style="color:#fff">${e(S.name)}</b><br>${e(S.tagline)}<br>${e(S.address.street)}, ${e(S.address.city)} · <a class="num" href="${d.tel}">${e(d.phone)}</a></div><div>האמור באתר אינו מהווה הצעה לאשראי או ייעוץ מותאם אישית.<br>© ${new Date().getFullYear()} ${e(S.name)} · <a href="../">← חזרה לבחירת סקיצה</a>${d.office ? `<br><small>צילומי המשרד: Brain Embassy פארק אפק${d.credits.map(c => ` · צילום אווירי: <a href="${e(c.source)}" target="_blank" rel="noopener">${e(c.author)}</a>, ${e(c.license)}, Wikimedia Commons`).join('')}</small>` : ''}</div></div></footer>
 <a class="btn bp mcta" href="#sim">בדיקת היתכנות ב-3 קליקים</a>
 <a class="fab" href="${wa('שלום, הגעתי מהאתר ואשמח לפגישת אבחון בפארק אפק')}" target="_blank" rel="noopener" aria-label="וואטסאפ">${ico.wa}</a>
 <script>window.__WA=${JSON.stringify(waBase)};${js}</script>
