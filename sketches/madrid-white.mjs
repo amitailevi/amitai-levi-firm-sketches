@@ -179,20 +179,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 .offl h3{font-weight:600;font-size:18px}.offl p{color:var(--mute);font-size:15px;margin-top:4px}
 .offg{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.offg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:var(--sh)}
 .cred{font-size:11.5px;color:var(--mute);margin-top:14px;line-height:1.7;flex-basis:100%}.cred a{color:inherit}
-.btn{white-space:nowrap}@media(max-width:520px){.brand small{display:none}}</style>
+.btn{white-space:nowrap}@media(max-width:520px){.brand small{display:none}}.eb.he{font:500 14px/1.7 Heebo,sans-serif;letter-spacing:0}.brand small{font:500 12px Heebo,sans-serif;letter-spacing:0}</style>
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 <a class="back" href="../">← חזרה לבחירת סקיצה</a>
 <nav><div class="wrap">
-  <a class="brand" href="#top">${ico.mark}<span><b>${e(s.name)}</b><small>PRIVATE FINANCIAL STRATEGY</small></span></a>
+  <a class="brand" href="#top">${ico.mark}<span><b>${e(s.name)}</b><small>אשראי, מימון ומכרזים</small></span></a>
   <div class="links"><a class="u" href="#divisions">חטיבות</a><a class="u" href="#method">שיטה</a><a class="u" href="#cases">מקרי בוחן</a><a class="u" href="#insights">תובנות</a><a class="u" href="#faq">שאלות</a></div>
   ${d.location ? `<span class="locm">${ico.pin}${e(d.location)}</span>` : ''}<a class="btn o" href="#contact">קביעת פגישה</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="rv">
-    <div class="eb lat">${e(h.eyebrow)}</div>
+    <div class="eb he">${e(h.eyebrow)}</div>
     <h1>${e(h.headline).replace(/(אנחנו בונים את המסלול לאישור\.?)/, '<em>$1</em>')}</h1>
     <div class="lead">${h.sub.map(p => `<p>${e(p)}</p>`).join('')}</div>
     <div class="ctas"><a class="btn g" href="${WA}" target="_blank" rel="noopener">${ico.wa} שיחה בוואטסאפ</a><a class="btn o" href="#contact">תיאום פגישת אבחון</a></div>
