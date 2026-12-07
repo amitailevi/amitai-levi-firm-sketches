@@ -160,7 +160,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <meta name="description" content="${e(h.description)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap">
-<style>${css}</style>
+<style>${css}.frame.pt{background:radial-gradient(circle at 50% 38%,#16264a,#05080F 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px 30px;gap:18px;aspect-ratio:auto;border:1px solid rgba(184,150,85,.5)}
+.frame.pt:after{display:none}
+.frame.pt img{width:min(100%,330px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top center;filter:none;box-shadow:0 0 0 2px rgba(217,192,138,.9),0 30px 60px -20px rgba(0,0,0,.6)}
+.frame.pt .bar{width:64%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#D9C08A 20%,#B89655 50%,#D9C08A 80%,transparent)}
+.frame.pt .nm{color:#fff;text-align:center;font-weight:600;letter-spacing:-.01em}.frame.pt .nm small{display:block;color:#D9C08A;font-weight:400;font-size:13px;letter-spacing:.04em;margin-top:2px}
+.frame.pt .chip{position:static;margin:0}
+.letter .side .ptl{margin-top:34px;display:flex;align-items:center;gap:18px;padding:18px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line)}
+.letter .side .ptl img{width:112px;height:112px;margin:0;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top center;filter:none;box-shadow:0 0 0 2px var(--gold)}
+.letter .side .ptl b{display:block;font-weight:600}.letter .side .ptl small{color:var(--gold3)}
+.locm{display:none;font-size:13px;color:var(--mute);align-items:center;gap:6px;white-space:nowrap}.locm svg{width:15px;height:15px;color:var(--gold)}@media(min-width:1180px){.locm{display:inline-flex}}
+.offw{display:grid;gap:26px;margin-top:50px}@media(min-width:960px){.offw{grid-template-columns:1.15fr .85fr}}
+.offp{position:relative;border-radius:var(--r);overflow:hidden;min-height:340px;box-shadow:var(--sh)}
+.offp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offp figcaption{position:absolute;inset-inline:16px;bottom:16px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;font-size:13.5px;color:var(--mute);border:1px solid var(--line)}
+.offp figcaption b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.offl{display:grid;gap:0;align-content:start}.offl div{padding:20px 0;border-bottom:1px solid var(--line)}.offl div:first-child{border-top:1px solid var(--line)}
+.offl h3{font-weight:600;font-size:18px}.offl p{color:var(--mute);font-size:15px;margin-top:4px}
+.offg{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.offg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:var(--sh)}
+.cred{font-size:11.5px;color:var(--mute);margin-top:14px;line-height:1.7;flex-basis:100%}.cred a{color:inherit}
+.btn{white-space:nowrap}@media(max-width:520px){.brand small{display:none}}</style>
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -168,7 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <nav><div class="wrap">
   <a class="brand" href="#top">${ico.mark}<span><b>${e(s.name)}</b><small>PRIVATE FINANCIAL STRATEGY</small></span></a>
   <div class="links"><a class="u" href="#divisions">חטיבות</a><a class="u" href="#method">שיטה</a><a class="u" href="#cases">מקרי בוחן</a><a class="u" href="#insights">תובנות</a><a class="u" href="#faq">שאלות</a></div>
-  <a class="btn o" href="#contact">קביעת פגישה</a>
+  ${d.location ? `<span class="locm">${ico.pin}${e(d.location)}</span>` : ''}<a class="btn o" href="#contact">קביעת פגישה</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -178,8 +197,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
     <div class="lead">${h.sub.map(p => `<p>${e(p)}</p>`).join('')}</div>
     <div class="ctas"><a class="btn g" href="${WA}" target="_blank" rel="noopener">${ico.wa} שיחה בוואטסאפ</a><a class="btn o" href="#contact">תיאום פגישת אבחון</a></div>
   </div>
-  <figure class="frame rv"><img src="${d.img.glass}" alt="חזית זכוכית של מגדל משרדים" loading="eager">
-    <figcaption class="chip"><b class="lat">${e(d.fee.text.split(' ')[0])}<small style="font-size:14px"> ₪</small></b><span>פגישת אבחון אישית בפארק אפק, ראש העין — מקוזזת במלואה מעמלת ההצלחה.</span></figcaption></figure>
+  ${d.portrait ? `<figure class="frame pt rv"><img src="${d.portrait}" alt="אמיתי לוי, מייסד וראש הפירמה" loading="eager" fetchpriority="high"><span class="bar"></span><div class="nm">אמיתי לוי<small>מייסד וראש הפירמה · ${e(d.location)}</small></div>
+    <figcaption class="chip">` : `<figure class="frame rv"><img src="${d.img.glass}" alt="חזית זכוכית של מגדל משרדים" loading="eager">
+    <figcaption class="chip">`}<b class="lat">${e(d.fee.text.split(' ')[0])}<small style="font-size:14px"> ₪</small></b><span>פגישת אבחון אישית ב-${e(d.location || 'פארק אפק, ראש העין')} — מקוזזת במלואה מעמלת ההצלחה.</span></figcaption></figure>
 </div></header>
 
 <div class="wrap"><div class="stats rv">${d.stats.map(([n, suf, l]) => `<div class="stat"><b data-n="${n}">${n}<span>${e(suf.trim())}</span></b><small>${e(l)}</small></div>`).join('')}</div></div>
@@ -190,9 +210,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 </div></section>
 
 <section class="alt" id="letter"><div class="wrap letter">
-  <div class="side rv"><div class="eb lat">FOUNDER'S LETTER</div><h2 class="t">מכתב מהמייסד</h2><p class="lead">למה פירמת בוטיק, ולמה דווקא כך.</p><img src="${d.img.office}" alt="משרד הפירמה" loading="lazy"></div>
+  <div class="side rv"><div class="eb lat">FOUNDER'S LETTER</div><h2 class="t">מכתב מהמייסד</h2><p class="lead">למה פירמת בוטיק, ולמה דווקא כך.</p>${d.portrait ? `<div class="ptl"><img src="${d.portrait}" alt="אמיתי לוי" loading="lazy"><div><b>אמיתי לוי</b><small>מייסד וראש הפירמה</small></div></div>` : `<img src="${d.img.office}" alt="משרד הפירמה" loading="lazy">`}</div>
   <article class="card paper rv">${h.letter.map(p => `<p>${e(p)}</p>`).join('')}
-    <div class="sig">${ico.mark}<div><b>אמיתי לוי — מייסד וראש הפירמה</b><small>${e(s.name)} · פארק אפק, ראש העין</small></div></div></article>
+    <div class="sig">${ico.mark}<div><b>אמיתי לוי — מייסד וראש הפירמה</b><small>${e(s.name)} · ${e(d.location || 'פארק אפק, ראש העין')}</small></div></div></article>
 </div></section>
 
 <section id="divisions"><div class="wrap">
@@ -232,10 +252,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   <div class="rv">${faqs(h.faq)}</div>
 </div></section>
 
+${d.office ? `<section id="office"><div class="wrap">
+  <div class="rv"><div class="eb lat">OUR OFFICES</div><h2 class="t" style="max-width:22ch">${e(d.office.title)}</h2><p class="lead">${e(d.office.lead)}</p></div>
+  <div class="offw"><figure class="offp rv"><img src="${d.office.atmos}" alt="${e(d.office.atmosCaption)}" loading="lazy"><figcaption><b>${e(d.location)}</b>${e(d.office.text)}</figcaption></figure>
+  <div class="offl rv">${d.office.features.map(([t, x]) => `<div><h3>${e(t)}</h3><p>${e(x)}</p></div>`).join('')}</div></div>
+  ${d.office.photos.length ? `<div class="offg">${d.office.photos.map(src => `<img src="${src}" alt="Brain Embassy פארק אפק" loading="lazy">`).join('')}</div>` : ''}
+</div></section>` : ''}
 <section class="alt" id="contact"><div class="wrap ct">
   <div class="rv"><div class="eb lat">CONTACT</div><h2 class="t">נקבע ישיבת עבודה</h2><p class="lead">השאירו פרטים והודעה תיפתח בוואטסאפ, מוכנה לשליחה. נחזור אליכם לתיאום פגישת האבחון.</p>
     <ul class="info">
-      <li>${ico.pin}<div>${e(s.address.street)}, ${e(s.address.city)}<small>המשרד — פגישות בתיאום מראש</small></div></li>
+      <li>${ico.pin}<div>${e(d.location || s.address.street + ', ' + s.address.city)}<small>המשרד — פגישות בתיאום מראש</small></div></li>
       <li>${ico.tel}<a class="u ph" href="${d.tel}">${e(d.phone)}</a></li>
       <li>${ico.wa}<a class="u" href="${WA}" target="_blank" rel="noopener">וואטסאפ ישיר</a></li>
       <li>${ico.clock}<div>${e(s.hours)}<small>${e(d.fee.text)} · ${e(d.fee.note)}</small></div></li>
@@ -250,7 +276,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 </div></section>
 
 <footer><div class="wrap"><div class="brand">${ico.mark}<span><b>${e(s.name)}</b><small>${e(s.address.street)} · ${e(s.address.city)}</small></span></div>
-  <div><a class="u ph" href="${d.tel}">${e(d.phone)}</a> · <a class="u" href="../">← חזרה לבחירת סקיצה</a></div></div></footer>
+  <div><a class="u ph" href="${d.tel}">${e(d.phone)}</a> · <a class="u" href="../">← חזרה לבחירת סקיצה</a></div>${d.credits ? `<p class="cred">צילומי ישראל: Wikimedia Commons — ${d.credits.map(c => `<a href="${c.source}" target="_blank" rel="noopener">${e(c.author)} (${e(c.license)})</a>`).join(' · ')}</p>` : ''}</div></footer>
 
 <a class="fab" href="${WA}" target="_blank" rel="noopener" aria-label="וואטסאפ">${ico.wa}<span>וואטסאפ</span></a>
 

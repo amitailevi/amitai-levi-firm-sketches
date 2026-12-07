@@ -1,5 +1,5 @@
 // Builds the sketch selector + 3 design sketches into docs/. Every page is noindex.
-import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync, readdirSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { data, MAIN } from './data.mjs';
@@ -17,11 +17,28 @@ const write = (p, html) => {
 };
 
 rmSync(OUT, { recursive: true, force: true });
+
+// Israel edition (Wolt + white & gold only): local Israeli photos, portrait, Brain Embassy office section.
+const A = f => `../assets/img/${f}`, BE = join(ROOT, 'assets/img/brain-embassy');
+const credits = JSON.parse(readFileSync(join(ROOT, 'assets/img/credits.json'), 'utf8'));
+const dataIL = { ...data,
+  img: { ...data.img, hero: A('tlv-skyline.jpg'), glass: A('kirya-towers.jpg'), skyline: A('azrieli-toha.jpg'), 'corporate-credit': A('azrieli.jpg'), 'complex-mortgages': A('petah-tikva.jpg'), 'municipal-tenders': A('sarona.jpg') },
+  portrait: A('amitai-levi.jpg'), location: 'Brain Embassy, פארק אפק ראש העין', credits,
+  office: {
+    title: 'המשרדים ומרכז הפגישות שלנו – Brain Embassy, פארק אפק ראש העין',
+    lead: 'משרדי הפירמה פועלים מתוך מספר חדרים פרטיים במתחם העסקים המוביל Brain Embassy בפארק אפק, ראש העין – סביבת עבודה מודרנית, שקטה ודיסקרטית בלב ציר גוש דן.',
+    text: 'לרשות הפירמה ולקוחותיה עומדים חדרי ישיבות ההנהלה של המתחם, מתחמי האירוח ולאונג׳ העסקים, ואולמות ההדרכה וההכשרות. כך מתקיימות תחת קורת גג אחת פגישות האבחון הדיסקרטיות, ישיבות העבודה של צוות המומחים וההכשרות המקצועיות – עם חניה זמינה וגישה נוחה מכבישים 5 ו-6.',
+    features: [['חדרים פרטיים לפירמה', 'עבודה שוטפת של צוות הפירמה בסביבה שקטה ומאובטחת.'], ['חדרי ישיבות הנהלה', 'פגישות אבחון וישיבות עבודה בדיסקרטיות מלאה.'], ['לאונג׳ ומתחמי אירוח', 'קבלת לקוחות, שותפים וגורמים מממנים ברמה הגבוהה ביותר.'], ['אולמות הדרכה והכשרה', 'הכשרות מקצועיות, סדנאות וימי עבודה לצוותים.']],
+    atmos: A('petah-tikva.jpg'), atmosCaption: 'גוש דן מכיוון פתח תקווה – הסביבה העסקית של פארק אפק',
+    photos: existsSync(BE) ? readdirSync(BE).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).map(f => A('brain-embassy/' + f)) : [],
+  },
+};
+const ISRAEL = new Set(['wolt', 'madrid-white']);
 for (const [slug] of SKETCHES) {
   const f = join(ROOT, 'sketches', `${slug}.mjs`);
   if (!existsSync(f)) { console.warn(`skip ${slug} (not written yet)`); continue; }
   const { render } = await import(pathToFileURL(f).href + '?t=' + Date.now());
-  write(`${slug}/index.html`, render(data));
+  write(`${slug}/index.html`, render(ISRAEL.has(slug) ? dataIL : data));
 }
 
 write('index.html', `<!doctype html><html lang="he" dir="rtl"><head>${NOINDEX}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -45,6 +62,7 @@ a.c:hover{transform:translateY(-8px);border-color:rgba(184,150,85,.55);box-shado
 <p class="l">כל סקיצה היא אתר דמו מלא עם כל התוכן: 3 החטיבות, מתודולוגיית הליווי, תיקים נבחרים, שאלות נפוצות ויצירת קשר. בחר סקיצה כדי לפתוח אותה.</p>
 <div class="g">${SKETCHES.map(([slug, n, name, sub, desc, img]) => `<a class="c" href="${slug}/"><div class="i" style="background-image:url('${img}')"><span class="n">סקיצה ${n}</span></div><div class="b"><span class="t">${name}</span><span class="s">${sub}</span><span class="d">${desc}</span><span class="go">לפתיחת הסקיצה ←</span></div></a>`).join('')}</div>
 <div class="m"><span>עמוד זה ותתי-העמודים אינם מאונדקסים במנועי חיפוש.</span><a href="${MAIN}/">לאתר הראשי החי ←</a></div></main></body></html>`);
+cpSync(join(ROOT, 'assets'), join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 writeFileSync(join(OUT, '.nojekyll'), '');
 console.log('✓ built docs/:', ['index.html', ...SKETCHES.filter(([s]) => existsSync(join(OUT, s))).map(([s]) => s + '/')].join(', '));
