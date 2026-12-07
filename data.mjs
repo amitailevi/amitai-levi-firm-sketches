@@ -18,7 +18,7 @@ export const data = {
   home, divisions, articles,
   phone: PHONE, tel: 'tel:+972523898467',
   wa: (text = 'שלום, אבקש לתאם פגישת אבחון במשרד בפארק אפק.') => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`,
-  fee: site.fee, // { amount:500, text:'500 ש״ח + מע״מ', note:'...' }
+  fee: site.fee, // { amount, text, note, tiers, tiersText }
   img: {
     hero: IMG('1486406146926-c627a92ad1ab', 2000), board: IMG('1431540015161-0bf868a2d407'), office: IMG('1497366216548-37526070297c'),
     glass: IMG('1554469384-e58fac16e23a'), skyline: IMG('1477959858617-67f85cf4f1df'),

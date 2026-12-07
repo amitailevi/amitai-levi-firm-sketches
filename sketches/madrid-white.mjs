@@ -234,7 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 <section class="alt" id="method"><div class="wrap">
   <div class="rv"><div class="eb lat">METHODOLOGY</div><h2 class="t">ארבעה שלבים, מהלך אחד</h2><p class="lead">מהישיבה הראשונה במשרד ועד העמדת הכספים או הגשת המכרז.</p></div>
   <div class="steps">${h.method.map(([t, x], i) => `<div class="st rv"><span class="n">${pad(i)}</span><div><h3>${e(t)}</h3><p>${e(x)}</p></div></div>`).join('')}</div>
-  <div class="card fee rv"><b>${e(d.fee.text.replace(' + מע״מ', ''))}<small> + מע״מ</small></b><p><strong>פגישת אבחון ופתיחת תיק בפארק אפק, ראש העין.</strong><br>${e(d.fee.note)}. הסכום מקוזז במלואו מעמלת ההצלחה.</p><a class="btn g" href="#contact">תיאום פגישה</a></div>
+  <div class="card fee rv"><b>${e(d.fee.text.replace(' + מע״מ', ''))}<small> + מע״מ</small></b><p><strong>פגישת אבחון ופתיחת תיק בפארק אפק, ראש העין.</strong><br>${e(d.fee.note)}.<span class="tiers" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${d.fee.tiers.map(([p, w], i) => `<span style="padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid rgba(184,150,85,.5);${i ? 'opacity:.75' : 'font-weight:700'}">${p} ש״ח · ${e(w)}</span>`).join('')}</span></p><a class="btn g" href="#contact">תיאום פגישה</a></div>
 </div></section>
 
 <section id="cases"><div class="wrap">

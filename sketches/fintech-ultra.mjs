@@ -413,7 +413,7 @@ ${sim}
 <section id="method" style="background:var(--bg2)"><div class="w">
 <div class="hd"><div><span class="eb">METHODOLOGY</span><h2>ארבעה צעדים.<br>אפס הפתעות.</h2></div><p class="lead">${e(H.sub[2])}</p></div>
 <div class="steps">${steps}</div>
-<div class="glass fee rv"><div class="amt">500 <small>ש״ח + מע״מ</small></div><p><strong>פגישת אבחון ופתיחת תיק</strong> — ${e(S.address.street)}, ${e(S.address.city)}. ${e(d.fee.note)}. מקוזזים במלואם מעמלת ההצלחה.</p><a class="btn bp" href="${wa(`שלום, אשמח לקבוע פגישת אבחון (${d.fee.text}) בפארק אפק, ראש העין`)}" target="_blank" rel="noopener">${ico.wa} קביעת פגישת אבחון</a></div>
+<div class="glass fee rv"><div class="amt">${d.fee.amount} <small>ש״ח + מע״מ</small></div><p><strong>פגישת אבחון ופתיחת תיק</strong> — ${e(S.address.street)}, ${e(S.address.city)}. ${e(d.fee.note)}.<span class="tiers" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${d.fee.tiers.map(([p, w], i) => `<span style="padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,.25);${i ? 'opacity:.75' : 'font-weight:700'}">${p} ש״ח · ${e(w)}</span>`).join('')}</span></p><a class="btn bp" href="${wa(`שלום, אשמח לקבוע פגישת אבחון (${d.fee.text}) בפארק אפק, ראש העין`)}" target="_blank" rel="noopener">${ico.wa} קביעת פגישת אבחון</a></div>
 </div></section>
 
 <section id="cases"><div class="w">

@@ -200,7 +200,7 @@ ${d.portrait ? `<figure class="lp pt"><img src="${e(d.portrait)}" alt="אמית�
 
 <section class="sec" id="method"><div class="wrap"><div class="dk"><h2>איך זה עובד — 4 צעדים</h2><p class="muted">מהפגישה הראשונה ועד העמדת הכספים או הגשת המכרז</p>
 <div class="steps">${H.method.map(([t, x]) => `<div class="step"><h3>${e(t)}</h3><p>${e(x)}</p></div>`).join('')}</div>
-<div class="fee"><div><b>${e(d.fee.text)}</b><p class="muted">${e(d.fee.note)} · פגישה במשרד, פארק אפק ראש העין</p></div><a class="pill gold" href="${e(mainWa)}" target="_blank" rel="noopener">${ic('chat')}קביעת פגישת אבחון</a></div>
+<div class="fee"><div><b>${e(d.fee.text)}</b><p class="muted">${e(d.fee.note)} · פגישה במשרד, פארק אפק ראש העין<span class="tiers" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${d.fee.tiers.map(([p, w], i) => `<span style="padding:4px 10px;border-radius:999px;font-size:13px;border:1px solid rgba(200,165,95,.6);${i ? 'opacity:.75' : 'font-weight:700'}">${p} ש״ח · ${e(w)}</span>`).join('')}</span></p></div><a class="pill gold" href="${e(mainWa)}" target="_blank" rel="noopener">${ic('chat')}קביעת פגישת אבחון</a></div>
 </div></div></section>
 
 ${carousel('cases', 'תיקים מהשטח', 'אתגר, מהלך ותוצאה — במספרים', H.cases.map((c, k) => `<article class="card case"><div class="ph"><img src="${e([d.img.board, d.img.skyline, d.img.glass][k])}" alt="" loading="lazy"><span class="badge">${ic('shield')}${e(c.tag)}</span></div>
